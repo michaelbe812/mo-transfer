@@ -5,9 +5,7 @@
   "sourceRoot": "packages/tooling/eslint-rules/src",
   "tags": ["type:tooling", "tooling:eslint-rules"],
   "targets": {
-    "lint": {
-      "executor": "@nx/eslint:lint"
-    },
+    "lint": {},
     "typecheck": {
       "executor": "nx:run-commands",
       "cache": true,

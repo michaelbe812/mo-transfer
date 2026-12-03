@@ -8,8 +8,6 @@
   ],
   "// targets": "to see all targets run: nx show project client-e2e --web",
   "targets": {
-    "lint": {
-      "executor": "@nx/eslint:lint"
-    }
+    "lint": {}
   }
 }

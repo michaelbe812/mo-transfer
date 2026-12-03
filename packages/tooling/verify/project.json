@@ -5,9 +5,7 @@
   "sourceRoot": "packages/tooling/verify/scripts",
   "tags": ["type:tooling", "tooling:verify"],
   "targets": {
-    "lint": {
-      "executor": "@nx/eslint:lint"
-    },
+    "lint": {},
     "verify": {
       "executor": "nx:run-commands",
       "cache": true,

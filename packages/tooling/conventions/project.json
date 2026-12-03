@@ -5,9 +5,7 @@
   "sourceRoot": "packages/tooling/conventions/src",
   "tags": ["type:tooling", "tooling:conventions"],
   "targets": {
-    "lint": {
-      "executor": "@nx/eslint:lint"
-    },
+    "lint": {},
     "typecheck": {
       "executor": "nx:run-commands",
       "cache": true,

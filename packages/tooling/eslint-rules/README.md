@@ -16,7 +16,11 @@ Layer, Scope und Feat kommen aus `parseLibPath` der Konventionen, also aus demse
 
 `eslint.config.mjs` lädt die Regeln per `loadWorkspaceRules` aus `@nx/eslint-plugin` direkt aus den Quellen (swc, kein Build, gleiche Mechanik wie Nx' `tools/eslint-rules`, nur mit eigenem Pfad). Ein Ladefehler endet als *Could not find "blueprint/…"*, nie als still fehlende Regel. Der Nx-Generator `@nx/eslint:workspace-rule` passt nicht: fester Ordner `tools/eslint-rules`, `project.json` mit Jest, Präfix `@nx/workspace-`.
 
-Die `lint`-Targets haben `packages/tooling/eslint-rules/src/**` (ohne Specs) und `conventions/src/lib-conventions.ts` als Input (`nx.json` → `targetDefaults` → `lint` und `@nx/eslint:lint`), `nx affected` erreicht sie also bei einer Regeländerung (Probe in `verify`). Die Lib-Ordner selbst (Layer, Scope, kebab-case) prüft keine ESLint-Regel, sondern `tooling-verify:verify` (Ordnerregel).
+Die `lint`-Targets haben `packages/tooling/eslint-rules/src/**` (ohne Specs) und `conventions/src/lib-conventions.ts` als Input (`nx.json` → `targetDefaults` → `lint`), `nx affected` erreicht sie also bei einer Regeländerung (Probe in `verify`). Die Lib-Ordner selbst (Layer, Scope, kebab-case) prüft keine ESLint-Regel, sondern `tooling-verify:verify` (Ordnerregel).
+
+## Executor `lint`
+
+`@mo-transfer/tooling-eslint-rules:lint` (`executors.json`, `src/executors/lint/`) ist der Executor des `lint`-Targets aller Projekte (`nx.json` → `targetDefaults` → `lint`). Er ruft die ESLint-CLI im Projektordner auf (= `eslint .`) statt der Node-API wie `@nx/eslint:lint`, weil nur die CLI in ESLint 9 Bulk Suppressions kennt (`eslint-suppressions.json` pro Projekt). Optionen in `schema.json` (`fix`, `quiet`, `maxWarnings`, `suppressAll`, `suppressRule`, `pruneSuppressions`, …), gecacht inkl. `suppress*`/`prune` (`eslint-suppressions.json` ist Output des Targets), nur `fix` nie aus dem Cache (eigener Hasher). Details: [`docs/eslint-suppressions.md`](../../../docs/eslint-suppressions.md). Aufgelöst über den Workspace-Link in der Root-`package.json`.
 
 ## Tests
 

@@ -1,0 +1,12 @@
+{
+  "src/rules/layer-symbol-naming.spec.ts": {
+    "@typescript-eslint/explicit-function-return-type": {
+      "count": 1
+    }
+  },
+  "src/rules/lib-file-naming.spec.ts": {
+    "@typescript-eslint/explicit-function-return-type": {
+      "count": 2
+    }
+  }
+}

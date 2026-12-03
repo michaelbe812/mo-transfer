@@ -5,9 +5,7 @@
   "sourceRoot": "packages/tooling/openapi/src",
   "tags": ["type:tooling", "tooling:openapi"],
   "targets": {
-    "lint": {
-      "executor": "@nx/eslint:lint"
-    },
+    "lint": {},
     "typecheck": {
       "executor": "nx:run-commands",
       "cache": true,

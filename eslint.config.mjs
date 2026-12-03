@@ -297,5 +297,15 @@ export default [
         ],
         // Override or add rules here
         rules: {}
+    },
+    {
+        // Existing violations of "error" rules live in eslint-suppressions.json per project (bulk
+        // suppressions, docs/eslint-suppressions.md) — a new rule is enabled as "error" right away,
+        // only new violations fail `nx lint`, the baseline shrinks with every fix.
+        files: ["**/*.ts", "**/*.cts", "**/*.mts"],
+        ignores: generatedCode,
+        rules: {
+            "@typescript-eslint/explicit-function-return-type": ["error", { allowExpressions: true }]
+        }
     }
 ];

@@ -1,0 +1,22 @@
+{
+  "src/collector.spec.ts": {
+    "@typescript-eslint/explicit-function-return-type": {
+      "count": 1
+    }
+  },
+  "src/main.ts": {
+    "@typescript-eslint/explicit-function-return-type": {
+      "count": 2
+    }
+  },
+  "src/server.ts": {
+    "@typescript-eslint/explicit-function-return-type": {
+      "count": 2
+    }
+  },
+  "src/store.ts": {
+    "@typescript-eslint/explicit-function-return-type": {
+      "count": 3
+    }
+  }
+}

@@ -5,9 +5,7 @@
   "sourceRoot": "packages/nx-remote-cache-custom/src",
   "tags": ["type:tooling", "tooling:nx-remote-cache"],
   "targets": {
-    "lint": {
-      "executor": "@nx/eslint:lint"
-    },
+    "lint": {},
     "typecheck": {
       "executor": "nx:run-commands",
       "cache": true,

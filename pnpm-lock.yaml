@@ -60,6 +60,9 @@ importers:
       '@mo-transfer/tooling-conventions':
         specifier: workspace:*
         version: link:packages/tooling/conventions
+      '@mo-transfer/tooling-eslint-rules':
+        specifier: workspace:*
+        version: link:packages/tooling/eslint-rules
       '@mo-transfer/tooling-ng-lib':
         specifier: workspace:*
         version: link:packages/tooling/ng-lib

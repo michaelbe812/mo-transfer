@@ -5,9 +5,7 @@
   "sourceRoot": "packages/nx-metrics/src",
   "tags": ["type:tooling", "tooling:nx-metrics"],
   "targets": {
-    "lint": {
-      "executor": "@nx/eslint:lint"
-    },
+    "lint": {},
     "typecheck": {
       "executor": "nx:run-commands",
       "cache": true,

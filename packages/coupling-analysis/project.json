@@ -5,9 +5,7 @@
   "sourceRoot": "packages/coupling-analysis/src",
   "tags": ["type:tooling", "tooling:coupling"],
   "targets": {
-    "lint": {
-      "executor": "@nx/eslint:lint"
-    },
+    "lint": {},
     "typecheck": {
       "executor": "nx:run-commands",
       "cache": true,

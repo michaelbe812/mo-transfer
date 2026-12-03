@@ -59,9 +59,7 @@
         }
       }
     },
-    "lint": {
-      "executor": "@nx/eslint:lint"
-    },
+    "lint": {},
     "serve-static": {
       "continuous": true,
       "executor": "@nx/web:file-server",

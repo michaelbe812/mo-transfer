@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/schema",
+  "version": 2,
+  "title": "ESLint (CLI im Projektordner)",
+  "description": "Ruft die ESLint-CLI im Projektordner auf (wie `eslint .`), mit Bulk Suppressions (eslint-suppressions.json im Projektordner). Ersetzt @nx/eslint:lint: der nutzt die Node-API, die mit ESLint 9 keine Suppressions kennt (docs/eslint-suppressions.md).",
+  "type": "object",
+  "properties": {
+    "lintFilePatterns": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": ["."],
+      "description": "Dateien/Ordner relativ zum Projektordner."
+    },
+    "fix": {
+      "type": "boolean",
+      "default": false,
+      "description": "Autofix (`--fix`). Läuft nie aus dem Cache (Hasher): geänderte Quelldateien sind kein Output."
+    },
+    "quiet": {
+      "type": "boolean",
+      "default": false,
+      "description": "Nur Errors melden (`--quiet`)."
+    },
+    "maxWarnings": {
+      "type": "number",
+      "default": -1,
+      "description": "Höchstzahl Warnings, darüber schlägt der Lauf fehl (`--max-warnings`); -1 = egal."
+    },
+    "suppressAll": {
+      "type": "boolean",
+      "default": false,
+      "description": "Alle aktuellen Errors in die Baseline schreiben (`--suppress-all`). Gecacht, ein Treffer stellt eslint-suppressions.json wieder her."
+    },
+    "suppressRule": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Nur Errors dieser Regeln in die Baseline schreiben (`--suppress-rule`, wiederholbar). Gecacht wie suppressAll."
+    },
+    "pruneSuppressions": {
+      "type": "boolean",
+      "default": false,
+      "description": "Einträge entfernen, die nicht mehr vorkommen (`--prune-suppressions`). Gecacht; eine leer gewordene Datei bleibt als `{}` stehen."
+    },
+    "passOnUnprunedSuppressions": {
+      "type": "boolean",
+      "default": false,
+      "description": "Veraltete Einträge nicht als Fehler werten (`--pass-on-unpruned-suppressions`)."
+    },
+    "suppressionsLocation": {
+      "type": "string",
+      "description": "Abweichende Baseline-Datei relativ zum Projektordner (`--suppressions-location`). Ohne Angabe: eslint-suppressions.json im Projektordner (darf fehlen; mit dem Flag verlangt ESLint die Datei)."
+    }
+  },
+  "additionalProperties": false
+}

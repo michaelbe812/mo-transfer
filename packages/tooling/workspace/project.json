@@ -5,9 +5,7 @@
   "sourceRoot": "packages/tooling/workspace/src",
   "tags": ["type:tooling", "tooling:workspace"],
   "targets": {
-    "lint": {
-      "executor": "@nx/eslint:lint"
-    },
+    "lint": {},
     "typecheck": {
       "executor": "nx:run-commands",
       "cache": true,

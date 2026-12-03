@@ -7,31 +7,17 @@
       "default",
       "!{projectRoot}/.eslintrc.json",
       "!{projectRoot}/eslint.config.mjs",
+      "!{projectRoot}/eslint-suppressions.json",
       "!{projectRoot}/**/*.spec.ts",
       "!{projectRoot}/tsconfig.spec.json"
     ],
     "sharedGlobals": []
   },
   "targetDefaults": {
-    "@nx/eslint:lint": {
-      "cache": true,
-      "inputs": [
-        "default",
-        "^default",
-        "{workspaceRoot}/.eslintrc.json",
-        "{workspaceRoot}/.eslintignore",
-        "{workspaceRoot}/eslint.config.mjs",
-        "{workspaceRoot}/packages/tooling/conventions/src/lib-conventions.ts",
-        "{workspaceRoot}/packages/tooling/eslint-rules/src/**/*",
-        "!{workspaceRoot}/packages/tooling/eslint-rules/src/**/*.spec.ts",
-        {
-          "externalDependencies": ["eslint", "angular-eslint", "typescript-eslint"]
-        }
-      ]
-    },
     "lint": {
-      "executor": "nx:run-commands",
+      "executor": "@mo-transfer/tooling-eslint-rules:lint",
       "cache": true,
+      "outputs": ["{projectRoot}/eslint-suppressions.json"],
       "dependsOn": ["^generate-api-client", "^generate-api-testing"],
       "inputs": [
         "default",
@@ -48,11 +34,7 @@
         {
           "externalDependencies": ["eslint", "angular-eslint", "typescript-eslint"]
         }
-      ],
-      "options": {
-        "command": "eslint .",
-        "cwd": "{projectRoot}"
-      }
+      ]
     },
     "typecheck": {
       "executor": "nx:run-commands",
