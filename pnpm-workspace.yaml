@@ -5,6 +5,7 @@ packages:
   - 'packages/nx-remote-cache-custom'
   - 'packages/nx-metrics'
   - 'packages/nx-metrics-collector'
+  - 'packages/eslint-tooling'
 
 autoInstallPeers: true
 onlyBuiltDependencies:

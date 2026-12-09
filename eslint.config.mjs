@@ -126,6 +126,7 @@ function deepImportPatterns() {
  *   nx-remote-cache packages/nx-remote-cache-custom: self-hosted Nx remote cache server (MinIO/S3, Azure Blob) — standalone
  *   nx-metrics   packages/nx-metrics: Nx run metrics (postTasksExecution plugin), bench, graph/affected metrics — standalone
  *   nx-metrics-collector packages/nx-metrics-collector: HTTP collector → Postgres + Grafana stack — standalone
+ *   eslint-tooling packages/eslint-tooling: lint executor (ESLint CLI, bulk suppressions) of every project — standalone
  */
 const toolingConstraints = [
     { sourceTag: "tooling:conventions", onlyDependOnLibsWithTags: [] },
@@ -138,6 +139,7 @@ const toolingConstraints = [
     { sourceTag: "tooling:nx-remote-cache", onlyDependOnLibsWithTags: [] },
     { sourceTag: "tooling:nx-metrics", onlyDependOnLibsWithTags: [] },
     { sourceTag: "tooling:nx-metrics-collector", onlyDependOnLibsWithTags: [] },
+    { sourceTag: "tooling:eslint-tooling", onlyDependOnLibsWithTags: [] },
 ];
 
 /**

@@ -33,6 +33,7 @@
     "@angular/language-service": "~22.0.4",
     "@eslint/js": "^9.8.0",
     "@hey-api/openapi-ts": "0.83.1",
+    "@mo-transfer/eslint-tooling": "workspace:*",
     "@mo-transfer/tooling-conventions": "workspace:*",
     "@mo-transfer/tooling-eslint-rules": "workspace:*",
     "@mo-transfer/tooling-ng-lib": "workspace:*",

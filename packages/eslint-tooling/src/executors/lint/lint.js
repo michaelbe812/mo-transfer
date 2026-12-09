@@ -1,4 +1,4 @@
-// Executor `@mo-transfer/tooling-eslint-rules:lint` — the `lint` target of every project (nx.json targetDefaults).
+// Executor `@mo-transfer/eslint-tooling:lint` — the `lint` target of every project (nx.json targetDefaults).
 //
 // Runs the ESLint CLI in the project root (= `eslint .`), not the Node API like @nx/eslint:lint: bulk
 // suppressions (eslint-suppressions.json) are CLI-only in ESLint 9, @nx/eslint:lint rejects the options

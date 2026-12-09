@@ -20,7 +20,7 @@ Die `lint`-Targets haben `packages/tooling/eslint-rules/src/**` (ohne Specs) und
 
 ## Executor `lint`
 
-`@mo-transfer/tooling-eslint-rules:lint` (`executors.json`, `src/executors/lint/`) ist der Executor des `lint`-Targets aller Projekte (`nx.json` → `targetDefaults` → `lint`). Er ruft die ESLint-CLI im Projektordner auf (= `eslint .`) statt der Node-API wie `@nx/eslint:lint`, weil nur die CLI in ESLint 9 Bulk Suppressions kennt (`eslint-suppressions.json` pro Projekt). Optionen in `schema.json` (`fix`, `quiet`, `maxWarnings`, `suppressAll`, `suppressRule`, `pruneSuppressions`, …), gecacht inkl. `suppress*`/`prune` (`eslint-suppressions.json` ist Output des Targets), nur `fix` nie aus dem Cache (eigener Hasher). Details: [`docs/eslint-suppressions.md`](../../../docs/eslint-suppressions.md). Aufgelöst über den Workspace-Link in der Root-`package.json`.
+Liegt nicht mehr hier, sondern in [`packages/eslint-tooling`](../../eslint-tooling/README.md) (`@mo-transfer/eslint-tooling:lint`).
 
 ## Tests
 

@@ -1,0 +1,10 @@
+{
+  "name": "@mo-transfer/eslint-tooling",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Executor `lint` (ESLint-CLI im Projektordner, Bulk Suppressions) für das lint-Target jedes Projekts, gecacht inkl. suppress*/prune, nur fix nie (eigener Hasher).",
+  "executors": "./executors.json",
+  "exports": {
+    "./package.json": "./package.json"
+  }
+}

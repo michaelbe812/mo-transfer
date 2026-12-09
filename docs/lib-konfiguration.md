@@ -72,7 +72,7 @@ Von Hand geht es auch: alle Dateien wie in einer Nachbar-Lib, Tags passend zum P
 | `lib-scopes.json` | Scope-Liste (`{ "scopes": [...] }`), gegen Ordner-Tippfehler, von den Generatoren gepflegt, von `verify` geprüft. Eigene Datei statt `nx.json`: jede `nx.json`-Änderung invalidiert den ganzen Cache |
 | `packages/tooling/conventions/src/lib-files.ts` | Vorlage aller Config-Dateien (`libConfigFiles`), Umzug (`relocateConfig`); `src/tree.ts` schreibt sie samt `paths` (`writeLibConfig`, `relocateLibConfig`, `removeLibPaths`, `updateImplicitDependencies`) |
 | `packages/tooling/ng-lib/src/test.js` | Executor-Wrapper: `@nx/angular:unit-test` + Vitest UI per `--ui` (unten) |
-| `packages/tooling/eslint-rules/src/executors/lint/` | Executor `lint`: ESLint-CLI im Projektordner mit Bulk Suppressions, statt `@nx/eslint:lint` ([ESLint-Suppressions](eslint-suppressions.md)) |
+| `packages/eslint-tooling/src/executors/lint/` | Executor `lint`: ESLint-CLI im Projektordner mit Bulk Suppressions, statt `@nx/eslint:lint` ([ESLint-Suppressions](eslint-suppressions.md)) |
 | `eslint.config.mjs` | Tags aus dem Projekt-Graph (= `project.json`), Deep-Import-Verbot aus den `paths` |
 
 `targetDefaults` per Target-Name gelten für jedes Projekt mit gleichnamigem Target, aber nur, wenn Executor/Kommando kompatibel sind: `client:build` (`@nx/angular:application`) und die `test`-Targets der Tooling-Libs bleiben unberührt. Die `typecheck`-Targets der Tooling-Libs sind ebenfalls `nx:run-commands`; Nx mischt dort `dependsOn` hinein, deshalb setzen sie `"dependsOn": []` explizit.
@@ -81,7 +81,7 @@ Targets (Bodies in `targetDefaults`):
 
 | Target | Executor | Wann |
 |---|---|---|
-| `lint` | `@mo-transfer/tooling-eslint-rules:lint` → ESLint-CLI im Projektordner (= `eslint .`; Libs, `client`, Tooling), Baseline: `eslint-suppressions.json` daneben (Input + `outputs`, [ESLint-Suppressions](eslint-suppressions.md)) | immer |
+| `lint` | `@mo-transfer/eslint-tooling:lint` → ESLint-CLI im Projektordner (= `eslint .`; Libs, `client`, Tooling), Baseline: `eslint-suppressions.json` daneben (Input + `outputs`, [ESLint-Suppressions](eslint-suppressions.md)) | immer |
 | `typecheck` | `nx:run-commands` → `tsc -p {projectRoot}/tsconfig.json` | immer |
 | `build` | `@nx/angular:ng-packagr-lite` | nicht für `testing` |
 | `test` | `@mo-transfer/tooling-ng-lib:test` (→ `@nx/angular:unit-test`, headless, einmalig, gecacht). Vitest UI über dasselbe Target: `nx run <lib>:test --ui` | nur Libs mit `*.spec.ts` (`tsconfig.spec.json`) |
@@ -109,7 +109,7 @@ Gemeinsame Dateien liegen außerhalb von `{projectRoot}` und stehen deshalb expl
 
 | Target | zusätzliche Inputs |
 |---|---|
-| `lint` | `eslint.config.mjs`, `tsconfig.base.json` (Deep-Import-Verbot aus den `paths`), `packages/tooling/conventions/src/lib-conventions.ts` + `packages/tooling/eslint-rules/src/**` ohne Specs (Namensregeln), `eslint`, `angular-eslint`, `typescript-eslint` |
+| `lint` | `eslint.config.mjs`, `tsconfig.base.json` (Deep-Import-Verbot aus den `paths`), `packages/tooling/conventions/src/lib-conventions.ts` + `packages/tooling/eslint-rules/src/**` ohne Specs (Namensregeln), `packages/eslint-tooling/src/**` (Executor), `eslint`, `angular-eslint`, `typescript-eslint` |
 | `typecheck` | `tsconfig.base.json`, `typescript` |
 | `build` | `production`, `^production`, `tsconfig.base.json`, `ng-packagr`, `@angular/compiler-cli`, `typescript` |
 | `test` | `default`, `^production`, `tsconfig.base.json`, `vitest-base.config.mts`, `packages/tooling/ng-lib/src/**`, `vitest`, `@vitest/browser-playwright`, `msw`, `openapi-msw`, `@angular/build` |

@@ -57,6 +57,9 @@ importers:
       '@hey-api/openapi-ts':
         specifier: 0.83.1
         version: 0.83.1(typescript@6.0.3)
+      '@mo-transfer/eslint-tooling':
+        specifier: workspace:*
+        version: link:packages/eslint-tooling
       '@mo-transfer/tooling-conventions':
         specifier: workspace:*
         version: link:packages/tooling/conventions
@@ -198,6 +201,8 @@ importers:
       typescript:
         specifier: '>=5.7 <7'
         version: 6.0.3
+
+  packages/eslint-tooling: {}
 
   packages/nx-metrics:
     dependencies:

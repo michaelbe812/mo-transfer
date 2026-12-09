@@ -1,4 +1,4 @@
-// Hasher des Executors `@mo-transfer/tooling-eslint-rules:lint` (executors.json → `hasher`).
+// Hasher des Executors `@mo-transfer/eslint-tooling:lint` (executors.json → `hasher`).
 //
 // Gecacht wird jeder Lauf, auch die, die die Baseline schreiben (`suppressAll`, `suppressRule`,
 // `pruneSuppressions`): eslint-suppressions.json ist Output des Targets (nx.json → targetDefaults → lint →

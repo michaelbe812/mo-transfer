@@ -15,7 +15,7 @@
   },
   "targetDefaults": {
     "lint": {
-      "executor": "@mo-transfer/tooling-eslint-rules:lint",
+      "executor": "@mo-transfer/eslint-tooling:lint",
       "cache": true,
       "outputs": ["{projectRoot}/eslint-suppressions.json"],
       "dependsOn": ["^generate-api-client", "^generate-api-testing"],
@@ -27,6 +27,7 @@
         "{workspaceRoot}/packages/tooling/conventions/src/lib-conventions.ts",
         "{workspaceRoot}/packages/tooling/eslint-rules/src/**/*",
         "!{workspaceRoot}/packages/tooling/eslint-rules/src/**/*.spec.ts",
+        "{workspaceRoot}/packages/eslint-tooling/src/**/*",
         {
           "dependentTasksOutputFiles": "**/src/generated/**/*.ts",
           "transitive": true
