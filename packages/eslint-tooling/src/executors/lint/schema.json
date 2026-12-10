@@ -1,10 +1,16 @@
 {
   "$schema": "https://json-schema.org/schema",
   "version": 2,
-  "title": "ESLint (CLI im Projektordner)",
-  "description": "Ruft die ESLint-CLI im Projektordner auf (wie `eslint .`), mit Bulk Suppressions (eslint-suppressions.json im Projektordner). Ersetzt @nx/eslint:lint: der nutzt die Node-API, die mit ESLint 9 keine Suppressions kennt (docs/eslint-suppressions.md).",
+  "title": "ESLint im Projektordner (mit Bulk Suppressions)",
+  "description": "Lintet den Projektordner wie `eslint .` dort, mit Bulk Suppressions (eslint-suppressions.json im Projektordner). Default: ESLint-Node-API im Task-Prozess + eigene Suppression-Logik, Fallback ESLint-CLI. Ersetzt @nx/eslint:lint: der kennt mit ESLint 9 keine Suppressions (docs/eslint-suppressions.md).",
   "type": "object",
   "properties": {
+    "engine": {
+      "type": "string",
+      "enum": ["auto", "in-process", "cli"],
+      "default": "auto",
+      "description": "auto: ESLint-Node-API im Task-Prozess (so schnell wie @nx/eslint:lint), Fallback auf die CLI bei ungeprüfter ESLint-Version oder unerwartetem Fehler. in-process: ohne Fallback. cli: ESLint-CLI im Kindprozess (~150 ms mehr pro Task)."
+    },
     "lintFilePatterns": {
       "type": "array",
       "items": { "type": "string" },
@@ -14,7 +20,7 @@
     "fix": {
       "type": "boolean",
       "default": false,
-      "description": "Autofix (`--fix`). Läuft nie aus dem Cache (Hasher): geänderte Quelldateien sind kein Output."
+      "description": "Autofix (`--fix`). Gecacht wie bei @nx/eslint:lint; geänderte Quelldateien sind kein Output, zum sicheren Fixen `--skip-nx-cache` (docs/eslint-suppressions.md)."
     },
     "quiet": {
       "type": "boolean",

@@ -5,6 +5,19 @@
   "sourceRoot": "packages/eslint-tooling/src",
   "tags": ["type:tooling", "tooling:eslint-tooling"],
   "targets": {
-    "lint": {}
+    "lint": {},
+    "test": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": [
+        "default",
+        {
+          "externalDependencies": ["vitest", "eslint"]
+        }
+      ],
+      "options": {
+        "command": "vitest run --config packages/eslint-tooling/vitest.config.mts"
+      }
+    }
   }
 }

@@ -28,6 +28,7 @@
         "{workspaceRoot}/packages/tooling/eslint-rules/src/**/*",
         "!{workspaceRoot}/packages/tooling/eslint-rules/src/**/*.spec.ts",
         "{workspaceRoot}/packages/eslint-tooling/src/**/*",
+        "!{workspaceRoot}/packages/eslint-tooling/src/**/*.spec.mjs",
         {
           "dependentTasksOutputFiles": "**/src/generated/**/*.ts",
           "transitive": true

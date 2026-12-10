@@ -2,9 +2,8 @@
   "executors": {
     "lint": {
       "implementation": "./src/executors/lint/lint.js",
-      "hasher": "./src/executors/lint/hasher.js",
       "schema": "./src/executors/lint/schema.json",
-      "description": "ESLint-CLI im Projektordner (`eslint .`) mit Bulk Suppressions (eslint-suppressions.json). Gecacht inkl. suppress*/prune (Output: eslint-suppressions.json), nur fix nie aus dem Cache."
+      "description": "ESLint im Projektordner (wie `eslint .`) mit Bulk Suppressions (eslint-suppressions.json): Node-API im Task-Prozess, Fallback ESLint-CLI. Gecacht inkl. suppress*/prune (Output: eslint-suppressions.json)."
     }
   }
 }
